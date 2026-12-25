@@ -18,8 +18,20 @@ variable "public_subnet_ids" {
   type = list(string)
 }
 
-variable "node_instance_type" {
-  default = "t3.small"
+# variable "node_instance_type" {
+#   default = "t3.small"
+# }
+
+variable "enable_secondary_node_group" {
+  description = "Create a second node group for a blue/green node migration"
+  type        = bool
+  default     = false
+}
+
+variable "secondary_node_instance_type" {
+  description = "Instance type for the optional secondary node group"
+  type        = string
+  default     = "t3.medium"
 }
 
 variable "desired_capacity" {

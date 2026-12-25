@@ -140,9 +140,33 @@ resource "aws_launch_template" "eks_nodes" {
   }
 }
 
-resource "aws_eks_node_group" "this" {
+# resource "aws_eks_node_group" "this" {
+#   cluster_name    = aws_eks_cluster.this.name
+#   node_group_name = "${var.name}-node-group"
+#   node_role_arn   = aws_iam_role.node_group.arn
+#   subnet_ids      = var.private_subnet_ids
+
+#   scaling_config {
+#     desired_size = var.desired_capacity
+#     max_size     = var.max_capacity
+#     min_size     = var.min_capacity
+#   }
+
+#   instance_types = [var.node_instance_type]
+
+#   launch_template {
+#     id      = aws_launch_template.eks_nodes.id
+#     version = "$Latest"
+#   }
+
+#   tags = var.tags
+# }
+
+resource "aws_eks_node_group" "secondary" {
+  count = var.enable_secondary_node_group ? 1 : 0
+
   cluster_name    = aws_eks_cluster.this.name
-  node_group_name = "${var.name}-node-group"
+  node_group_name = "${var.name}-node-group-${replace(var.secondary_node_instance_type, ".", "-")}"
   node_role_arn   = aws_iam_role.node_group.arn
   subnet_ids      = var.private_subnet_ids
 
@@ -152,7 +176,7 @@ resource "aws_eks_node_group" "this" {
     min_size     = var.min_capacity
   }
 
-  instance_types = [var.node_instance_type]
+  instance_types = [var.secondary_node_instance_type]
 
   launch_template {
     id      = aws_launch_template.eks_nodes.id
