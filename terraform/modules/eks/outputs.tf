@@ -26,3 +26,7 @@ output "node_security_group_id" {
   value = aws_security_group.node.id
 }
 
+output "secondary_node_group_name" {
+  value = var.enable_secondary_node_group ? aws_eks_node_group.secondary[0].node_group_name : null
+}
+

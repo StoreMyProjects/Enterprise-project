@@ -35,9 +35,12 @@ module "eks" {
     "<ip-address>/32"
   ]
 
-  desired_capacity = 5
-  max_capacity     = 8
+  desired_capacity = 3
+  max_capacity     = 4
   min_capacity     = 2
+
+  enable_secondary_node_group  = true
+  secondary_node_instance_type = "t3.medium"
 
   tags = {
     Environment = "dev"
